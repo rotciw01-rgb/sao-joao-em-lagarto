@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São João em Lagarto | Portal Turístico Oficial</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Fraunces (Display Editorial) e Plus Jakarta Sans (UI Limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons para ícones elegantes -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Configuração personalizada do Tailwind com a Identidade Visual Oficial -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'verde-escuro': '#263D32',
+                        'amarelo-dourado': '#E6B95C',
+                        'terracota': '#A84435',
+                        'bege-claro': '#F6EBD5',
+                        'bege-suave': '#FAF5EB',
+                    },
+                    fontFamily: {
+                        'display': ['Fraunces', 'Georgia', 'serif'],
+                        'sans': ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Padrão sutil de bandeirolas juninas em SVG inline para detalhes decorativos */
+        .bandeirolas-divider {
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='28' viewBox='0 0 120 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 2Q60 12 120 2' stroke='%23263D32' stroke-width='1.5' stroke-opacity='0.25' fill='none'/%3E%3Cpolygon points='10,4 28,6 19,22' fill='%23A84435'/%3E%3Cpolygon points='40,7 58,8 49,25' fill='%23E6B95C'/%3E%3Cpolygon points='70,8 88,7 79,25' fill='%23263D32'/%3E%3Cpolygon points='100,6 118,4 109,22' fill='%23A84435'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            height: 28px;
+        }
+    </style>
+</head>
+<body class="bg-bege-claro text-verde-escuro font-sans antialiased selection:bg-terracota selection:text-bege-claro">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGAÇÃO SUPERIOR (FIXA E RESPONSIVA)                       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-verde-escuro/95 backdrop-blur-md text-bege-claro border-b border-amarelo-dourado/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo / Marca Oficial -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-terracota flex items-center justify-center border border-amarelo-dourado/50 shadow-inner group-hover:scale-105 transition-transform">
+                        <!-- Ícone estilizado de fogueira / festa junina -->
+                        <i class="ph-fill ph-fire text-2xl text-amarelo-dourado"></i>
+                    </div>
+                    <div>
+                        <span class="block font-display font-bold text-lg sm:text-xl tracking-tight text-bege-claro leading-none">
+                            São João em Lagarto
+                        </span>
+                        <span class="block text-xs uppercase tracking-widest text-amarelo-dourado font-semibold mt-1">
+                            Sergipe • Brasil
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#inicio" class="px-3 py-2 rounded-lg text-sm font-medium text-bege-claro/90 hover:text-amarelo-dourado hover:bg-white/5 transition-colors">Início</a>
+                    <a href="#programacao" class="px-3 py-2 rounded-lg text-sm font-medium text-bege-claro/90 hover:text-amarelo-dourado hover:bg-white/5 transition-colors">Programação 2026</a>
+                    <a href="#tradicoes" class="px-3 py-2 rounded-lg text-sm font-medium text-bege-claro/90 hover:text-amarelo-dourado hover:bg-white/5 transition-colors">Tradições</a>
+                    <a href="#sobre" class="px-3 py-2 rounded-lg text-sm font-medium text-bege-claro/90 hover:text-amarelo-dourado hover:bg-white/5 transition-colors">Sobre o Projeto</a>
+                    <a href="#privacidade" class="px-3 py-2 rounded-lg text-sm font-medium text-bege-claro/90 hover:text-amarelo-dourado hover:bg-white/5 transition-colors">Privacidade e LGPD</a>
+                </nav>
+
+                <!-- Botão Ação Rápida + Menu Mobile -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openExportModal()" title="Copiar código para Google Sites" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amarelo-dourado text-verde-escuro font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition-colors shadow-sm cursor-pointer">
+                        <i class="ph-bold ph-code"></i>
+                        <span>Exportar p/ Google Sites</span>
+                    </button>
+
+                    <!-- Botão Menu Hambúrguer Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl text-bege-claro hover:bg-white/10 transition-colors">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-verde-escuro border-t border-amarelo-dourado/20 px-4 pt-3 pb-5 space-y-2">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Início</a>
+            <a href="#programacao" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Programação 2026</a>
+            <a href="#tradicoes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Tradições</a>
+            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Sobre o Projeto</a>
+            <a href="#privacidade" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Privacidade e LGPD</a>
+            <div class="pt-2 border-t border-white/10">
+                <button onclick="openExportModal()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amarelo-dourado text-verde-escuro font-bold text-sm">
+                    <i class="ph-bold ph-code"></i>
+                    <span>Copiar Código para Google Sites</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 1: INÍCIO (HERO BANNER OFICIAL)                                 -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative bg-verde-escuro text-bege-claro overflow-hidden">
+        <!-- Imagem de Destaque com Overlay Gradiente -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1920&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/263D32/E6B95C?text=S%C3%A3o+Jo%C3%A3o+em+Lagarto';"
+                alt="Celebração festiva com luzes douradas e clima junino" 
+                class="w-full h-full object-cover object-center opacity-40 scale-105"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-verde-escuro via-verde-escuro/90 to-verde-escuro/55"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-verde-escuro via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
+            <div class="max-w-3xl">
+                <!-- Selo Institucional -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-terracota/90 border border-amarelo-dourado/40 text-bege-claro text-xs sm:text-sm font-semibold tracking-wide mb-6 shadow-md">
+                    <i class="ph-fill ph-map-pin text-amarelo-dourado"></i>
+                    <span>Portal Turístico • Lagarto, Sergipe, Brasil</span>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-bege-claro leading-[1.08]">
+                    São João em <span class="text-amarelo-dourado">Lagarto</span>
+                </h1>
+
+                <!-- Frase Obrigatória em Destaque -->
+                <p class="mt-4 font-display italic text-2xl sm:text-3xl text-amarelo-dourado font-semibold">
+                    “Tradição, cultura e alegria!”
+                </p>
+
+                <!-- Texto de Apresentação -->
+                <p class="mt-6 text-base sm:text-lg text-bege-claro/90 leading-relaxed max-w-2xl">
+                    Bem-vindo ao guia oficial das festividades juninas de Lagarto, no coração de Sergipe. Conheça o calendário de 2026 e mergulhe nas manifestações culturais que mantêm viva a identidade do povo lagartense, da zona rural ao centro da cidade.
+                </p>
+
+                <!-- Botões de Navegação Rápida -->
+                <div class="mt-9 flex flex-wrap items-center gap-4">
+                    <a href="#programacao" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-terracota hover:bg-[#91382B] text-bege-claro font-bold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl border border-amarelo-dourado/30">
+                        <i class="ph-bold ph-calendar-check text-xl text-amarelo-dourado"></i>
+                        <span>Ver Programação 2026</span>
+                    </a>
+                    <a href="#tradicoes" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-bege-claro/10 hover:bg-bege-claro/20 backdrop-blur-sm text-bege-claro font-semibold text-sm sm:text-base transition-all border border-bege-claro/25">
+                        <i class="ph-bold ph-sparkle text-xl text-amarelo-dourado"></i>
+                        <span>Conhecer Tradições</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divisória Decorativa de Bandeirolas -->
+    <div class="bandeirolas-divider w-full bg-bege-claro"></div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 2: PROGRAMAÇÃO 2026 (CALENDÁRIO OFICIAL RIGOROSO)               -->
+    <!-- ===================================================================== -->
+    <section id="programacao" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- Cabeçalho da Seção -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracota mb-2">
+                    Calendário Oficial
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-verde-escuro">
+                    Programação 2026
+                </h2>
+                <p class="mt-3 text-verde-escuro/80 max-w-2xl text-base sm:text-lg">
+                    Acompanhe as datas confirmadas do ciclo junino em Lagarto, reunindo manifestações populares, povoados, escolas e grandes festejos.
+                </p>
+            </div>
+
+            <!-- Filtro Interativo por Mês -->
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar eventos por mês">
+                <button onclick="filterEvents('todos')" data-filter="todos" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-verde-escuro text-bege-claro shadow-sm transition-all cursor-pointer">
+                    Todos (8)
+                </button>
+                <button onclick="filterEvents('maio')" data-filter="maio" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-bege-suave text-verde-escuro border border-verde-escuro/15 hover:bg-amarelo-dourado/30 transition-all cursor-pointer">
+                    Maio
+                </button>
+                <button onclick="filterEvents('junho')" data-filter="junho" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-bege-suave text-verde-escuro border border-verde-escuro/15 hover:bg-amarelo-dourado/30 transition-all cursor-pointer">
+                    Junho
+                </button>
+                <button onclick="filterEvents('julho')" data-filter="julho" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-bege-suave text-verde-escuro border border-verde-escuro/15 hover:bg-amarelo-dourado/30 transition-all cursor-pointer">
+                    Julho
+                </button>
+            </div>
+        </div>
+
+        <!-- Grade de Cartões de Eventos (Exatamente os 8 eventos informados, sem invenções) -->
+        <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Evento 1: 24/05 – Pega do Mastro -->
+            <article data-month="maio" class="event-card group bg-bege-suave rounded-3xl overflow-hidden border border-verde-escuro/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="relative h-48 overflow-hidden bg-verde-escuro">
+                    <img 
+                        src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/263D32/F6EBD5?text=Pega+do+Mastro';"
+                        alt="Cortejo cultural e música regional" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute top-3 left-3 px-3.5 py-1.5 rounded-xl bg-terracota text-bege-claro font-bold text-xs tracking-wide shadow-md">
+                        24/05
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-verde-escuro/60">Maio • 2026</span>
+                        <h3 class="font-display text-xl font-bold text-verde-escuro mt-1 group-hover:text-terracota transition-colors">
+                            Pega do Mastro
+                        </h3>
+                        <p class="mt-2.5 text-sm text-verde-escuro/80 leading-relaxed">
+                            Evento integrante do calendário oficial do São João em Lagarto no dia 24 de maio.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-verde-escuro/10 flex items-center justify-between text-xs font-semibold text-terracota">
+                        <span>Tradição Lagartense</span>
+                        <i class="ph-bold ph-calendar-blank text-base"></i>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Evento 2: 31/05 – Alvorada da Silibrina -->
+            <article data-month="maio" class="event-card group bg-bege-suave rounded-3xl overflow-hidden border border-verde-escuro/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="relative h-48 overflow-hidden bg-verde-escuro">
+                    <img 
+                        src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/A84435/F6EBD5?text=Alvorada+da+Silibrina';"
+                        alt="Amanhecer festivo com música e celebração" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute top-3 left-3 px-3.5 py-1.5 rounded-xl bg-terracota text-bege-claro font-bold text-xs tracking-wide shadow-md">
+                        31/05
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-verde-escuro/60">Maio • 2026</span>
+                        <h3 class="font-display text-xl font-bold text-verde-escuro mt-1 group-hover:text-terracota transition-colors">
+                            Alvorada da Silibrina
+                        </h3>
+                        <p class="mt-2.5 text-sm text-verde-escuro/80 leading-relaxed">
+                            Celebração tradicional da Silibrina realizada no dia 31 de maio na programação junina de Lagarto.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-verde-escuro/10 flex items-center justify-between text-xs font-semibold text-terracota">
+                        <span>Manifestação Cultural</span>
+                        <i class="ph-bold ph-sun-horizon text-base"></i>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Evento 3: 03/06 – Desfile Junino -->
+            <article data-month="junho" class="event-card group bg-bege-suave rounded-3xl overflow-hidden border border-verde-escuro/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="relative h-48 overflow-hidden bg-verde-escuro">
+                    <img 
+                        src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/263D32/E6B95C?text=Desfile+Junino';"
+                        alt="Desfile festivo e apresentações culturais" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute top-3 left-3 px-3.5 py-1.5 rounded-xl bg-verde-escuro text-amarelo-dourado font-bold text-xs tracking-wide shadow-md border border-amarelo-dourado/30">
+                        03/06
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-verde-escuro/60">Junho • 2026</span>
+                        <h3 class="font-display text-xl font-bold text-verde-escuro mt-1 group-hover:text-terracota transition-colors">
+                            Desfile Junino
+                        </h3>
+                        <p class="mt-2.5 text-sm text-verde-escuro/80 leading-relaxed">
+                            Desfile temático junino marcado para o dia 03 de junho dentro da programação oficial.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-verde-escuro/10 flex items-center justify-between text-xs font-semibold text-terracota">
+                        <span>Cortejo Oficial</span>
+                        <i class="ph-bold ph-flag-banner text-base"></i>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Evento 4: 08 a 11/06 – Vila do Forró -->
+            <article data-month="junho" class="event-card group bg-bege-suave rounded-3xl overflow-hidden border border-verde-escuro/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="relative h-48 overflow-hidden bg-verde-escuro">
+                    <img 
+                        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/A84435/F6EBD5?text=Vila+do+Forr%C3%B3';"
+                        alt="Ambiente típico nordestino e culinária junina" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute top-3 left-3 px-3.5 py-1.5 rounded-xl bg-verde-escuro text-amarelo-dourado font-bold text-xs tracking-wide shadow-md border border-amarelo-dourado/30">
+                        08 a 11/06
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-verde-escuro/60">Junho • 2026</span>
+                        <h3 class="font-display text-xl font-bold text-verde-escuro mt-1 group-hover:text-terracota transition-colors">
+                            Vila do Forró
+                        </h3>
+                        <p class="mt-2.5 text-sm text-verde-escuro/80 leading-relaxed">
+                            Programação cultural da Vila do Forró entre os dias 08 e 11 de junho em Lagarto.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-verde-escuro/10 flex items-center justify-between text-xs font-semibold text-terracota">
+                        <span>Forró e Cultura</span>
+                        <i class="ph-bold ph-music-notes text-base"></i>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Evento 5: 14/06 – Casamento Caipira do Povoado Brejo -->
+            <article data-month="junho" class="event-card group bg-bege-suave rounded-3xl overflow-hidden border border-verde-escuro/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="relative h-48 overflow-hidden bg-verde-escuro">
+                    <img 
+                        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/263D32/F6EBD5?text=Casamento+Caipira+Brejo';"
+                        alt="Celebração festiva comunitária" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute top-3 left-3 px-3.5 py-1.5 rounded-xl bg-verde-escuro text-amarelo-dourado font-bold text-xs tracking-wide shadow-md border border-amarelo-dourado/30">
+                        14/06
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-verde-escuro/60">Junho • 2026</span>
+                        <h3 class="font-display text-xl font-bold text-verde-escuro mt-1 group-hover:text-terracota transition-colors">
+                            Casamento Caipira do Povoado Brejo
+                        </h3>
+                        <p class="mt-2.5 text-sm text-verde-escuro/80 leading-relaxed">
+                            Tradicional Casamento Caipira realizado no Povoado Brejo no dia 14 de junho.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-verde-escuro/10 flex items-center justify-between text-xs font-semibold text-terracota">
+                        <span>Povoado Brejo</span>
+                        <i class="ph-bold ph-heart text-base"></i>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Evento 6: 16 a 22/06 – Concurso de Quadrilhas Escolares -->
+            <article data-month="junho" class="event-card group bg-bege-suave rounded-3xl overflow-hidden border border-verde-escuro/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="relative h-48 overflow-hidden bg-verde-escuro">
+                    <img 
+                        src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/A84435/F6EBD5?text=Quadrilhas+Escolares';"
+                        alt="Dança folclórica e apresentações em grupo" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute top-3 left-3 px-3.5 py-1.5 rounded-xl bg-verde-escuro text-amarelo-dourado font-bold text-xs tracking-wide shadow-md border border-amarelo-dourado/30">
+                        16 a 22/06
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-verde-escuro/60">Junho • 2026</span>
+                        <h3 class="font-display text-xl font-bold text-verde-escuro mt-1 group-hover:text-terracota transition-colors">
+                            Concurso de Quadrilhas Escolares
+                        </h3>
+                        <p class="mt-2.5 text-sm text-verde-escuro/80 leading-relaxed">
+                            Apresentações do Concurso de Quadrilhas Escolares entre os dias 16 e 22 de junho.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-verde-escuro/10 flex items-center justify-between text-xs font-semibold text-terracota">
+                        <span>Dança e Juventude</span>
+                        <i class="ph-bold ph-users-three text-base"></i>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Evento 7: 23, 24, 27 e 28/06 – Festival da Mandioca -->
+            <article data-month="junho" class="event-card group bg-bege-suave rounded-3xl overflow-hidden border-2 border-amarelo-dourado shadow-md hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="relative h-48 overflow-hidden bg-verde-escuro">
+                    <img 
+                        src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/263D32/E6B95C?text=Festival+da+Mandioca';"
+                        alt="Grande festival noturno iluminado" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute top-3 left-3 px-3.5 py-1.5 rounded-xl bg-amarelo-dourado text-verde-escuro font-extrabold text-xs tracking-wide shadow-md">
+                        23, 24, 27 e 28/06
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-terracota">Junho • 2026</span>
+                        <h3 class="font-display text-xl font-bold text-verde-escuro mt-1 group-hover:text-terracota transition-colors">
+                            Festival da Mandioca
+                        </h3>
+                        <p class="mt-2.5 text-sm text-verde-escuro/80 leading-relaxed">
+                            Celebração do Festival da Mandioca em Lagarto nos dias 23, 24, 27 e 28 de junho.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-verde-escuro/10 flex items-center justify-between text-xs font-bold text-verde-escuro">
+                        <span>Festejo Principal</span>
+                        <i class="ph-fill ph-star text-base text-amarelo-dourado"></i>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Evento 8: 12/07 – Casamento do Matuto da Colônia Treze -->
+            <article data-month="julho" class="event-card group bg-bege-suave rounded-3xl overflow-hidden border border-verde-escuro/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="relative h-48 overflow-hidden bg-verde-escuro">
+                    <img 
+                        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/800x600/263D32/F6EBD5?text=Col%C3%B4nia+Treze';"
+                        alt="Paisagem rural e tradição interiorana" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                    <div class="absolute top-3 left-3 px-3.5 py-1.5 rounded-xl bg-terracota text-bege-claro font-bold text-xs tracking-wide shadow-md">
+                        12/07
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-verde-escuro/60">Julho • 2026</span>
+                        <h3 class="font-display text-xl font-bold text-verde-escuro mt-1 group-hover:text-terracota transition-colors">
+                            Casamento do Matuto da Colônia Treze
+                        </h3>
+                        <p class="mt-2.5 text-sm text-verde-escuro/80 leading-relaxed">
+                            Evento tradicional realizado na Colônia Treze no dia 12 de julho encerrando o ciclo festivo.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-verde-escuro/10 flex items-center justify-between text-xs font-semibold text-terracota">
+                        <span>Colônia Treze</span>
+                        <i class="ph-bold ph-compass text-base"></i>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 3: TRADIÇÕES CULTURAIS DE LAGARTO                               -->
+    <!-- ===================================================================== -->
+    <section id="tradicoes" class="bg-verde-escuro text-bege-claro py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Título da Seção -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amarelo-dourado/15 text-amarelo-dourado text-xs font-bold uppercase tracking-widest mb-3">
+                    Patrimônio Imaterial
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-bege-claro">
+                    Tradições do São João Lagartense
+                </h2>
+                <p class="mt-4 text-bege-claro/80 text-base sm:text-lg">
+                    A identidade das festas juninas em Lagarto se expressa em rituais comunitários, música e encenações populares transmitidas entre gerações.
+                </p>
+            </div>
+
+            <!-- 4 Pilares Culturais Solicitados -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- 1. Silibrina -->
+                <div class="bg-white/5 border border-bege-claro/10 rounded-3xl overflow-hidden flex flex-col sm:flex-row hover:border-amarelo-dourado/40 transition-colors">
+                    <div class="sm:w-2/5 h-56 sm:h-auto relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/700x700/A84435/F6EBD5?text=Silibrina';"
+                            alt="Celebração da Silibrina ao amanhecer" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="p-6 sm:p-8 sm:w-3/5 flex flex-col justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-terracota/30 text-amarelo-dourado flex items-center justify-center mb-4">
+                            <i class="ph-fill ph-sun text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-amarelo-dourado">Silibrina</h3>
+                        <p class="mt-3 text-sm sm:text-base text-bege-claro/85 leading-relaxed">
+                            Manifestação tradicional que marca o despertar do ciclo junino em Lagarto, reunindo moradores em cortejo festivo ao som de música nordestina e celebração comunitária.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. Pega do Mastro -->
+                <div class="bg-white/5 border border-bege-claro/10 rounded-3xl overflow-hidden flex flex-col sm:flex-row hover:border-amarelo-dourado/40 transition-colors">
+                    <div class="sm:w-2/5 h-56 sm:h-auto relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/700x700/263D32/E6B95C?text=Pega+do+Mastro';"
+                            alt="Participação popular na Pega do Mastro" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="p-6 sm:p-8 sm:w-3/5 flex flex-col justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-terracota/30 text-amarelo-dourado flex items-center justify-center mb-4">
+                            <i class="ph-fill ph-tree text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-amarelo-dourado">Pega do Mastro</h3>
+                        <p class="mt-3 text-sm sm:text-base text-bege-claro/85 leading-relaxed">
+                            Um dos rituais mais simbólicos da abertura dos festejos juninos, onde a comunidade se reúne em cortejo coletivo para conduzir o mastro votivo em clima de confraternização.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. Quadrilhas Juninas -->
+                <div class="bg-white/5 border border-bege-claro/10 rounded-3xl overflow-hidden flex flex-col sm:flex-row hover:border-amarelo-dourado/40 transition-colors">
+                    <div class="sm:w-2/5 h-56 sm:h-auto relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=700&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/700x700/A84435/F6EBD5?text=Quadrilhas+Juninas';"
+                            alt="Dança de quadrilhas juninas coloridas" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="p-6 sm:p-8 sm:w-3/5 flex flex-col justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-terracota/30 text-amarelo-dourado flex items-center justify-center mb-4">
+                            <i class="ph-fill ph-sparkle text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-amarelo-dourado">Quadrilhas Juninas</h3>
+                        <p class="mt-3 text-sm sm:text-base text-bege-claro/85 leading-relaxed">
+                            Expressão coreográfica e teatral repleta de cores, figurinos típicos e passos marcados, envolvendo grupos culturais e estudantes das escolas lagartenses.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4. Casamentos Caipiras -->
+                <div class="bg-white/5 border border-bege-claro/10 rounded-3xl overflow-hidden flex flex-col sm:flex-row hover:border-amarelo-dourado/40 transition-colors">
+                    <div class="sm:w-2/5 h-56 sm:h-auto relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/700x700/263D32/E6B95C?text=Casamentos+Caipiras';"
+                            alt="Encenação festiva de casamento caipira" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="p-6 sm:p-8 sm:w-3/5 flex flex-col justify-center">
+                        <div class="w-10 h-10 rounded-xl bg-terracota/30 text-amarelo-dourado flex items-center justify-center mb-4">
+                            <i class="ph-fill ph-users text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-amarelo-dourado">Casamentos Caipiras</h3>
+                        <p class="mt-3 text-sm sm:text-base text-bege-claro/85 leading-relaxed">
+                            Encenações bem-humoradas acompanhadas por cavalgadas e cortejos populares nos povoados de Lagarto, como no Povoado Brejo e na Colônia Treze.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 4: SOBRE O PROJETO (EQUIPE DE DESENVOLVIMENTO)                  -->
+    <!-- ===================================================================== -->
+    <section id="sobre" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bg-bege-suave rounded-3xl p-8 sm:p-12 lg:p-16 border border-verde-escuro/10 shadow-sm">
+            <div class="max-w-3xl mx-auto text-center">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracota mb-2">
+                    Iniciativa Cultural e Turística
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-verde-escuro">
+                    Sobre o Projeto
+                </h2>
+                <p class="mt-4 text-verde-escuro/80 text-base sm:text-lg leading-relaxed">
+                    O portal <strong>São João em Lagarto</strong> foi idealizado com o propósito de valorizar, organizar e divulgar a riqueza cultural e o calendário oficial das festas juninas do município de Lagarto, Sergipe, promovendo o turismo regional e o acesso claro às informações culturais.
+                </p>
+            </div>
+
+            <!-- Cartões dos Participantes (Wictor, Larissa, Mayara e Juliana) -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Participante 1: Wictor -->
+                <div class="bg-bege-claro/70 rounded-2xl p-6 text-center border border-verde-escuro/10 hover:border-terracota/40 transition-all">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-verde-escuro text-amarelo-dourado font-display font-bold text-2xl flex items-center justify-center shadow-sm">
+                        W
+                    </div>
+                    <h3 class="mt-4 font-display text-xl font-bold text-verde-escuro">Wictor</h3>
+                    <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-terracota">Participante do Projeto</p>
+                </div>
+
+                <!-- Participante 2: Larissa -->
+                <div class="bg-bege-claro/70 rounded-2xl p-6 text-center border border-verde-escuro/10 hover:border-terracota/40 transition-all">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-terracota text-bege-claro font-display font-bold text-2xl flex items-center justify-center shadow-sm">
+                        L
+                    </div>
+                    <h3 class="mt-4 font-display text-xl font-bold text-verde-escuro">Larissa</h3>
+                    <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-terracota">Participante do Projeto</p>
+                </div>
+
+                <!-- Participante 3: Mayara -->
+                <div class="bg-bege-claro/70 rounded-2xl p-6 text-center border border-verde-escuro/10 hover:border-terracota/40 transition-all">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-amarelo-dourado text-verde-escuro font-display font-bold text-2xl flex items-center justify-center shadow-sm">
+                        M
+                    </div>
+                    <h3 class="mt-4 font-display text-xl font-bold text-verde-escuro">Mayara</h3>
+                    <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-terracota">Participante do Projeto</p>
+                </div>
+
+                <!-- Participante 4: Juliana -->
+                <div class="bg-bege-claro/70 rounded-2xl p-6 text-center border border-verde-escuro/10 hover:border-terracota/40 transition-all">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-verde-escuro text-amarelo-dourado font-display font-bold text-2xl flex items-center justify-center shadow-sm">
+                        J
+                    </div>
+                    <h3 class="mt-4 font-display text-xl font-bold text-verde-escuro">Juliana</h3>
+                    <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-terracota">Participante do Projeto</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 5: PRIVACIDADE E LGPD (TRANSPARÊNCIA REAL SEM COLETA DE DADOS)  -->
+    <!-- ===================================================================== -->
+    <section id="privacidade" class="pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-8 sm:p-10 border border-verde-escuro/15">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-verde-escuro text-amarelo-dourado flex items-center justify-center shrink-0">
+                    <i class="ph-fill ph-shield-check text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracota">Transparência e Conformidade</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-verde-escuro mt-1">
+                        Política de Privacidade e LGPD
+                    </h2>
+                </div>
+            </div>
+
+            <div class="mt-6 space-y-4 text-sm sm:text-base text-verde-escuro/85 leading-relaxed">
+                <p>
+                    Em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 – LGPD)</strong>, o portal turístico <strong>São João em Lagarto</strong> informa de maneira clara e transparente como funciona o tratamento de informações durante a sua navegação:
+                </p>
+                <ul class="space-y-3 pl-1">
+                    <li class="flex items-start gap-3">
+                        <i class="ph-fill ph-check-circle text-terracota text-lg mt-0.5 shrink-0"></i>
+                        <span><strong>Ausência de Coleta de Dados Pessoais:</strong> Este site possui caráter estritamente informativo e cultural. Não solicitamos cadastros, formulários de login, CPF, e-mail, telefone ou qualquer dado pessoal identificável dos visitantes.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="ph-fill ph-check-circle text-terracota text-lg mt-0.5 shrink-0"></i>
+                        <span><strong>Sem Cookies de Rastreamento Comercial:</strong> Não utilizamos cookies próprios para perfilamento comportamental ou publicidade direcionada.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="ph-fill ph-check-circle text-terracota text-lg mt-0.5 shrink-0"></i>
+                        <span><strong>Serviços de Infraestrutura e Hospedagem:</strong> Quando incorporado ou hospedado em plataformas como o Google Sites, registros técnicos básicos de conexão (como endereço IP e tipo de navegador) podem ser processados exclusivamente pela plataforma provedora para fins de segurança, estabilidade e entrega da página, sujeitos às políticas de privacidade do respectivo provedor.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ OFICIAL                                                        -->
+    <!-- ===================================================================== -->
+    <footer class="bg-verde-escuro text-bege-claro border-t border-amarelo-dourado/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-bege-claro/10">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <i class="ph-fill ph-fire text-2xl text-amarelo-dourado"></i>
+                        <span class="font-display text-2xl font-bold text-bege-claro">São João em Lagarto</span>
+                    </div>
+                    <p class="mt-2 text-sm text-amarelo-dourado font-display italic">
+                        “Tradição, cultura e alegria!”
+                    </p>
+                    <p class="mt-1 text-xs text-bege-claro/70">
+                        Lagarto, Sergipe, Brasil • Programação 2026
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                    <a href="#inicio" class="text-bege-claro/80 hover:text-amarelo-dourado transition-colors">Início</a>
+                    <a href="#programacao" class="text-bege-claro/80 hover:text-amarelo-dourado transition-colors">Programação 2026</a>
+                    <a href="#tradicoes" class="text-bege-claro/80 hover:text-amarelo-dourado transition-colors">Tradições</a>
+                    <a href="#sobre" class="text-bege-claro/80 hover:text-amarelo-dourado transition-colors">Sobre o Projeto</a>
+                    <a href="#privacidade" class="text-bege-claro/80 hover:text-amarelo-dourado transition-colors">Privacidade e LGPD</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-bege-claro/65">
+                <p>© 2026 São João em Lagarto. Projeto desenvolvido por Wictor, Larissa, Mayara e Juliana.</p>
+                <button onclick="openExportModal()" class="inline-flex items-center gap-1.5 text-amarelo-dourado hover:underline cursor-pointer">
+                    <i class="ph-bold ph-export"></i>
+                    <span>Incorporar no Google Sites</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE EXPORTAÇÃO PARA GOOGLE SITES (SEM USO DE ALERT())            -->
+    <!-- ===================================================================== -->
+    <div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-bege-suave text-verde-escuro rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-verde-escuro/20">
+            <div class="flex items-center justify-between pb-4 border-b border-verde-escuro/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-verde-escuro text-amarelo-dourado flex items-center justify-center">
+                        <i class="ph-bold ph-code text-lg"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold">Exportar para o Google Sites</h3>
+                </div>
+                <button onclick="closeExportModal()" aria-label="Fechar" class="p-2 rounded-xl hover:bg-verde-escuro/10 transition-colors cursor-pointer">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <div class="mt-5 space-y-3 text-sm text-verde-escuro/85 leading-relaxed">
+                <p>Este portal foi desenvolvido em <strong>arquivo único autossuficiente</strong>, totalmente compatível com a ferramenta de incorporação do Google Sites:</p>
+                <ol class="list-decimal list-inside space-y-1.5 bg-bege-claro p-4 rounded-2xl border border-verde-escuro/10">
+                    <li>Clique no botão <strong>Copiar Código HTML Completo</strong> abaixo.</li>
+                    <li>Abra o seu projeto no <strong>Google Sites</strong>.</li>
+                    <li>No menu lateral direito, clique em <strong>Incorporar (Embed)</strong> e selecione a aba <strong>Incorporar código</strong>.</li>
+                    <li>Cole o código copiado, clique em <strong>Próximo</strong> e ajuste a altura do quadro na página.</li>
+                </ol>
+            </div>
+
+            <!-- Feedback Visual de Cópia -->
+            <div id="copy-feedback" class="hidden mt-4 p-3 rounded-xl bg-verde-escuro text-amarelo-dourado text-xs font-semibold flex items-center gap-2">
+                <i class="ph-fill ph-check-circle text-base"></i>
+                <span>Código HTML copiado com sucesso! Pronto para colar no Google Sites.</span>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-end">
+                <button onclick="closeExportModal()" class="px-5 py-2.5 rounded-xl border border-verde-escuro/20 font-semibold text-sm hover:bg-verde-escuro/5 transition-colors cursor-pointer">
+                    Fechar
+                </button>
+                <button onclick="copyFullSiteCode()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracota hover:bg-[#91382B] text-bege-claro font-bold text-sm shadow-md transition-colors cursor-pointer">
+                    <i class="ph-bold ph-copy"></i>
+                    <span>Copiar Código HTML Completo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPTS DE INTERATIVIDADE                                             -->
+    <!-- ===================================================================== -->
+    <script>
+        // Controle do Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filtro Interativo dos Eventos da Programação 2026
+        function filterEvents(month) {
+            const cards = document.querySelectorAll('.event-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Atualiza estilo ativo dos botões
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === month) {
+                    btn.classList.remove('bg-bege-suave', 'text-verde-escuro', 'border', 'border-verde-escuro/15');
+                    btn.classList.add('bg-verde-escuro', 'text-bege-claro', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-verde-escuro', 'text-bege-claro', 'shadow-sm');
+                    btn.classList.add('bg-bege-suave', 'text-verde-escuro', 'border', 'border-verde-escuro/15');
+                }
+            });
+
+            // Filtra os cartões suavemente
+            cards.forEach(card => {
+                if (month === 'todos' || card.dataset.month === month) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Controle do Modal de Exportação para o Google Sites
+        const exportModal = document.getElementById('export-modal');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        function openExportModal() {
+            copyFeedback.classList.add('hidden');
+            exportModal.classList.remove('hidden');
+            exportModal.classList.add('flex');
+        }
+
+        function closeExportModal() {
+            exportModal.classList.add('hidden');
+            exportModal.classList.remove('flex');
+        }
+
+        // Copia o código-fonte completo do portal para a área de transferência
+        function copyFullSiteCode() {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = fullHtml;
+            tempTextArea.style.position = 'fixed';
+            tempTextArea.style.left = '-9999px';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                document.execCommand('copy');
+                copyFeedback.classList.remove('hidden');
+            } catch (err) {
+                console.error('Erro ao copiar código:', err);
+            } finally {
+                document.body.removeChild(tempTextArea);
+            }
+        }
+    </script>
+</body>
+</html>
