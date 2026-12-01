@@ -115,7 +115,7 @@
                     <span id="detail-date" class="inline-flex px-4 py-2 rounded-full bg-amarelo-dourado/30 text-verde-escuro font-bold text-sm"></span>
                     <h1 id="detail-title" class="font-display text-4xl sm:text-5xl font-bold text-verde-escuro mt-4"></h1>
                     <p id="detail-location" class="mt-4 text-sm font-bold uppercase tracking-wider text-terracota"></p>
-                    <p id="detail-description" class="mt-6 text-base sm:text-lg text-verde-escuro/85 leading-relaxed"></p>
+                    <div id="detail-description" class="mt-6 space-y-4 text-base sm:text-lg text-verde-escuro/85 leading-relaxed"></div>
                     <p class="mt-6 p-4 rounded-2xl bg-bege-suave border border-verde-escuro/10 text-sm text-verde-escuro/70 leading-relaxed">
                         <strong>Nota:</strong> Detalhes como local, horários e atrações devem ser confirmados pelos canais oficiais da organização.
                     </p>
@@ -387,7 +387,7 @@
             <article data-month="junho" role="button" tabindex="0" aria-label="Ver detalhes do evento" onclick="openEventDetail('quadrilhas-escolares')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEventDetail('quadrilhas-escolares')}" class="event-card cursor-pointer group bg-bege-suave rounded-3xl overflow-hidden border border-verde-escuro/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                 <div class="relative h-48 overflow-hidden bg-verde-escuro">
                     <img 
-                        src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80" 
+                        src="https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-07-04%20at%2015.15.58.jpeg" 
                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/A84435/F6EBD5?text=Quadrilhas+Escolares';"
                         alt="Dança folclórica e apresentações em grupo" 
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -725,7 +725,7 @@
         const eventDetails = {
             'pega-do-mastro': {
                 title: 'Pega do Mastro', date: '24 de maio de 2026', location: 'Tradição junina • Lagarto, Sergipe',
-                description: 'A Pega do Mastro integra a programação junina de Lagarto. A manifestação está ligada aos festejos populares e à participação comunitária, reunindo moradores em torno de uma tradição que marca o calendário cultural do período junino.',
+                articleTitle: "Pega do Mastro: tradição que anuncia o São João em Lagarto", description: "<p class=\"font-semibold\">Uma manifestação cultural centenária que reúne gerações, percorre as ruas da cidade e mantém viva a identidade popular de Lagarto.</p><p>A Pega do Mastro é uma das manifestações culturais mais tradicionais de Lagarto, em Sergipe. Realizada anualmente no último domingo de maio, a celebração marca a abertura oficial dos festejos juninos do município e representa um importante momento de valorização das raízes e dos costumes do povo lagartense.</p><p>Com mais de um século de história, a festividade reúne moradores e visitantes em um grande cortejo pelas ruas da cidade. A programação conta com a participação de grupos folclóricos, brincantes, bandas de pífano e manifestações da cultura popular, em uma celebração marcada pela música, pela alegria e pelo sentimento de pertencimento.</p><p>Mais do que uma festa, a Pega do Mastro representa a continuidade de uma tradição transmitida entre gerações. Sua realização preserva elementos da cultura nordestina e fortalece os laços da comunidade com sua própria história, reunindo diferentes idades em torno de uma mesma expressão cultural.</p><p>Reconhecida como Patrimônio Histórico e Cultural de Natureza Imaterial de Lagarto pela Lei Municipal nº 1.091/2023, a manifestação também contribui para a valorização dos artistas populares, dos grupos tradicionais e da economia local, movimentando o comércio e atraindo pessoas de diferentes regiões.</p><p>A cada edição, a Pega do Mastro reafirma sua importância no calendário cultural lagartense e mantém viva uma tradição que faz parte da memória coletiva da cidade. É assim que Lagarto dá as boas-vindas ao período junino: celebrando sua história, sua cultura e a força de seu povo.</p>",
                 images: ["https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/IMG-20250525-WA0133.jpg?v=20261201", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-05-24%20at%2018.17.49%20%282%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-05-24%20at%2018.09.36%20%282%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-05-24%20at%2018.09.37%20%281%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-05-24%20at%2018.09.37%20%282%29.jpeg"]
             },
             'alvorada-silibrina': {
@@ -750,8 +750,8 @@
             },
             'quadrilhas-escolares': {
                 title: 'Concurso de Quadrilhas Escolares', date: '16 a 22 de junho de 2026', location: 'Programação escolar • Lagarto, Sergipe',
-                description: 'O Concurso de Quadrilhas Escolares reúne apresentações previstas para o período de 16 a 22 de junho. A iniciativa destaca a participação estudantil e a continuidade das danças e expressões culturais que fazem parte das festas juninas.',
-                images: ['https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=85','https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=800&q=85']
+                articleTitle: "Concurso de Quadrilhas Escolares: a força da juventude nos festejos juninos de Lagarto", description: "<p class=\"font-semibold\">Grupos estudantis de diferentes municípios sergipanos se encontram em Lagarto para celebrar o São João por meio da dança, da música e das tradicionais apresentações de quadrilhas.</p><p>O Concurso de Quadrilhas Escolares é um dos eventos que integram a programação dos festejos juninos de Lagarto, reunindo grupos estudantis de diferentes municípios de Sergipe. A competição abre espaço para que jovens apresentem ao público o resultado de ensaios e preparações que envolvem coreografias, figurinos, músicas e encenações inspiradas nas tradições juninas.</p><p>Durante as apresentações, cada grupo leva à arena sua própria interpretação das quadrilhas juninas, combinando passos tradicionais, criatividade e elementos que dão identidade a cada espetáculo. Além da disputa pelo título, o concurso proporciona um momento de encontro entre estudantes, professores e comunidades que acompanham e apoiam os participantes.</p><p>Mais do que uma competição, o evento representa uma oportunidade para os jovens vivenciarem as manifestações culturais que fazem parte dos festejos juninos. A participação dos grupos contribui para aproximar novas gerações dessas tradições e manter viva a prática das quadrilhas, que ocupam um lugar importante nas celebrações populares de Sergipe.</p><p>Na edição de 2026, o título ficou com a <strong>Romerão Encantado</strong>, do Centro de Excelência Sílvio Romero, vencedora da segunda edição do Concurso de Quadrilhas Juninas Estudantis Professor Hélio Nascimento.</p><p>A cada edição, o concurso reforça a presença da juventude na programação junina de Lagarto, transformando a dança e a competição em momentos de integração, expressão cultural e valorização das tradições que fazem parte da identidade sergipana.</p>",
+                images: ["https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-07-04%20at%2015.15.06.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-07-01%20at%2009.51.53.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-07-04%20at%2015.16.31.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-07-04%20at%2015.16.00%20%282%29.jpeg"]
             },
             'festival-mandioca': {
                 title: 'Festival da Mandioca', date: '23, 24, 27 e 28 de junho de 2026', location: 'Festival • Lagarto, Sergipe',
@@ -768,10 +768,10 @@
         function openEventDetail(eventId, updateHistory = true) {
             const item = eventDetails[eventId];
             if (!item) return;
-            document.getElementById('detail-title').textContent = item.title;
+            document.getElementById('detail-title').textContent = item.articleTitle || item.title;
             document.getElementById('detail-date').textContent = item.date;
             document.getElementById('detail-location').textContent = item.location;
-            document.getElementById('detail-description').textContent = item.description;
+            document.getElementById('detail-description').innerHTML = item.description;
             const mainImage = document.getElementById('detail-main-image');
             mainImage.src = item.images[0];
             mainImage.alt = item.title + ' — fotografia do evento';
@@ -779,7 +779,7 @@
                 `<img src="${src}" alt="${item.title} — fotografia ${index + 2}" class="w-full aspect-[4/3] object-cover rounded-2xl shadow-md" loading="lazy">`
             ).join('');
             const photoCredit = document.getElementById('detail-credit');
-            if (photoCredit) photoCredit.classList.toggle('hidden', eventId !== 'pega-do-mastro');
+            if (photoCredit) photoCredit.classList.toggle('hidden', !['pega-do-mastro', 'quadrilhas-escolares'].includes(eventId));
             ['inicio','programacao','tradicoes','sobre','privacidade'].forEach(id => {
                 const section = document.getElementById(id);
                 if (section) section.classList.add('hidden');
