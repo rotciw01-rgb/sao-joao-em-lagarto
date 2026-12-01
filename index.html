@@ -98,6 +98,8 @@
             <a href="#tradicoes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Tradições</a>
             <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Sobre o Projeto</a>
             <a href="#privacidade" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Privacidade e LGPD</a>
+            <div class="pt-2 border-t border-white/10">
+            </div>
         </div>
     </header>
 
@@ -115,7 +117,7 @@
                     <p id="detail-location" class="mt-4 text-sm font-bold uppercase tracking-wider text-terracota"></p>
                     <p id="detail-description" class="mt-6 text-base sm:text-lg text-verde-escuro/85 leading-relaxed"></p>
                     <p class="mt-6 p-4 rounded-2xl bg-bege-suave border border-verde-escuro/10 text-sm text-verde-escuro/70 leading-relaxed">
-                        <strong>Nota:</strong> As imagens desta página são ilustrativas. Detalhes como local, horários e atrações devem ser confirmados pela organização antes da publicação definitiva.
+                        <strong>Nota:</strong> Detalhes como local, horários e atrações devem ser confirmados pelos canais oficiais da organização.
                     </p>
                 </div>
                 <div>
@@ -123,6 +125,9 @@
                         <img id="detail-main-image" src="" alt="" class="w-full aspect-[4/3] object-cover">
                     </div>
                     <div id="detail-gallery" class="grid grid-cols-2 gap-4 mt-4"></div>
+                    <p id="detail-credit" class="hidden mt-3 text-xs text-verde-escuro/70 leading-relaxed">
+                        Fotografias: Prefeitura de Lagarto. Fonte: <a href="https://lagarto.se.gov.br/" target="_blank" rel="noopener noreferrer" class="underline font-semibold">site oficial da Prefeitura de Lagarto</a>.
+                    </p>
                 </div>
             </div>
             <div class="mt-12 border-t border-verde-escuro/15 pt-8 flex flex-wrap items-center justify-between gap-4">
@@ -712,9 +717,6 @@
         </div>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- SCRIPTS DE INTERATIVIDADE                                             -->
-    <!-- ===================================================================== -->
     <script>
 
         // Conteúdo das páginas individuais dos eventos.
@@ -723,7 +725,7 @@
             'pega-do-mastro': {
                 title: 'Pega do Mastro', date: '24 de maio de 2026', location: 'Tradição junina • Lagarto, Sergipe',
                 description: 'A Pega do Mastro integra a programação junina de Lagarto. A manifestação está ligada aos festejos populares e à participação comunitária, reunindo moradores em torno de uma tradição que marca o calendário cultural do período junino.',
-                images: ['https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=85','https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=85']
+                images: ["https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-05-24%20at%2018.17.49%20%282%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-05-24%20at%2018.09.36%20%282%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-05-24%20at%2018.09.37%20%281%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-05-24%20at%2018.09.37%20%282%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-05-24%20at%2019.11.24.jpeg"]
             },
             'alvorada-silibrina': {
                 title: 'Alvorada da Silibrina', date: '31 de maio de 2026', location: 'Silibrina • Lagarto, Sergipe',
@@ -771,10 +773,12 @@
             document.getElementById('detail-description').textContent = item.description;
             const mainImage = document.getElementById('detail-main-image');
             mainImage.src = item.images[0];
-            mainImage.alt = 'Imagem ilustrativa: ' + item.title;
+            mainImage.alt = item.title + ' — fotografia do evento';
             document.getElementById('detail-gallery').innerHTML = item.images.slice(1).map((src, index) =>
-                `<img src="${src}" alt="Imagem ilustrativa ${index + 2}: ${item.title}" class="w-full aspect-[4/3] object-cover rounded-2xl shadow-md" loading="lazy">`
+                `<img src="${src}" alt="${item.title} — fotografia ${index + 2}" class="w-full aspect-[4/3] object-cover rounded-2xl shadow-md" loading="lazy">`
             ).join('');
+            const photoCredit = document.getElementById('detail-credit');
+            if (photoCredit) photoCredit.classList.toggle('hidden', eventId !== 'pega-do-mastro');
             ['inicio','programacao','tradicoes','sobre','privacidade'].forEach(id => {
                 const section = document.getElementById(id);
                 if (section) section.classList.add('hidden');
@@ -856,6 +860,7 @@
                 }
             });
         }
+
     </script>
 </body>
 </html>
