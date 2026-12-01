@@ -82,10 +82,6 @@
 
                 <!-- Botão Ação Rápida + Menu Mobile -->
                 <div class="flex items-center gap-2">
-                    <button onclick="openExportModal()" title="Copiar código para Google Sites" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amarelo-dourado text-verde-escuro font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition-colors shadow-sm cursor-pointer">
-                        <i class="ph-bold ph-code"></i>
-                        <span>Exportar p/ Google Sites</span>
-                    </button>
 
                     <!-- Botão Menu Hambúrguer Mobile -->
                     <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl text-bege-claro hover:bg-white/10 transition-colors">
@@ -102,12 +98,6 @@
             <a href="#tradicoes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Tradições</a>
             <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Sobre o Projeto</a>
             <a href="#privacidade" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Privacidade e LGPD</a>
-            <div class="pt-2 border-t border-white/10">
-                <button onclick="openExportModal()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amarelo-dourado text-verde-escuro font-bold text-sm">
-                    <i class="ph-bold ph-code"></i>
-                    <span>Copiar Código para Google Sites</span>
-                </button>
-            </div>
         </div>
     </header>
 
@@ -718,58 +708,9 @@
 
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-bege-claro/65">
                 <p>© 2026 São João em Lagarto. Projeto desenvolvido por Wictor, Larissa, Mayara e Juliana.</p>
-                <button onclick="openExportModal()" class="inline-flex items-center gap-1.5 text-amarelo-dourado hover:underline cursor-pointer">
-                    <i class="ph-bold ph-export"></i>
-                    <span>Incorporar no Google Sites</span>
-                </button>
             </div>
         </div>
     </footer>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL DE EXPORTAÇÃO PARA GOOGLE SITES (SEM USO DE ALERT())            -->
-    <!-- ===================================================================== -->
-    <div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="bg-bege-suave text-verde-escuro rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-verde-escuro/20">
-            <div class="flex items-center justify-between pb-4 border-b border-verde-escuro/10">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-verde-escuro text-amarelo-dourado flex items-center justify-center">
-                        <i class="ph-bold ph-code text-lg"></i>
-                    </div>
-                    <h3 class="font-display text-xl font-bold">Exportar para o Google Sites</h3>
-                </div>
-                <button onclick="closeExportModal()" aria-label="Fechar" class="p-2 rounded-xl hover:bg-verde-escuro/10 transition-colors cursor-pointer">
-                    <i class="ph-bold ph-x text-lg"></i>
-                </button>
-            </div>
-
-            <div class="mt-5 space-y-3 text-sm text-verde-escuro/85 leading-relaxed">
-                <p>Este portal foi desenvolvido em <strong>arquivo único autossuficiente</strong>, totalmente compatível com a ferramenta de incorporação do Google Sites:</p>
-                <ol class="list-decimal list-inside space-y-1.5 bg-bege-claro p-4 rounded-2xl border border-verde-escuro/10">
-                    <li>Clique no botão <strong>Copiar Código HTML Completo</strong> abaixo.</li>
-                    <li>Abra o seu projeto no <strong>Google Sites</strong>.</li>
-                    <li>No menu lateral direito, clique em <strong>Incorporar (Embed)</strong> e selecione a aba <strong>Incorporar código</strong>.</li>
-                    <li>Cole o código copiado, clique em <strong>Próximo</strong> e ajuste a altura do quadro na página.</li>
-                </ol>
-            </div>
-
-            <!-- Feedback Visual de Cópia -->
-            <div id="copy-feedback" class="hidden mt-4 p-3 rounded-xl bg-verde-escuro text-amarelo-dourado text-xs font-semibold flex items-center gap-2">
-                <i class="ph-fill ph-check-circle text-base"></i>
-                <span>Código HTML copiado com sucesso! Pronto para colar no Google Sites.</span>
-            </div>
-
-            <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-end">
-                <button onclick="closeExportModal()" class="px-5 py-2.5 rounded-xl border border-verde-escuro/20 font-semibold text-sm hover:bg-verde-escuro/5 transition-colors cursor-pointer">
-                    Fechar
-                </button>
-                <button onclick="copyFullSiteCode()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracota hover:bg-[#91382B] text-bege-claro font-bold text-sm shadow-md transition-colors cursor-pointer">
-                    <i class="ph-bold ph-copy"></i>
-                    <span>Copiar Código HTML Completo</span>
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- ===================================================================== -->
     <!-- SCRIPTS DE INTERATIVIDADE                                             -->
@@ -914,41 +855,6 @@
                     card.classList.add('hidden');
                 }
             });
-        }
-
-        // Controle do Modal de Exportação para o Google Sites
-        const exportModal = document.getElementById('export-modal');
-        const copyFeedback = document.getElementById('copy-feedback');
-
-        function openExportModal() {
-            copyFeedback.classList.add('hidden');
-            exportModal.classList.remove('hidden');
-            exportModal.classList.add('flex');
-        }
-
-        function closeExportModal() {
-            exportModal.classList.add('hidden');
-            exportModal.classList.remove('flex');
-        }
-
-        // Copia o código-fonte completo do portal para a área de transferência
-        function copyFullSiteCode() {
-            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = fullHtml;
-            tempTextArea.style.position = 'fixed';
-            tempTextArea.style.left = '-9999px';
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            
-            try {
-                document.execCommand('copy');
-                copyFeedback.classList.remove('hidden');
-            } catch (err) {
-                console.error('Erro ao copiar código:', err);
-            } finally {
-                document.body.removeChild(tempTextArea);
-            }
         }
     </script>
 </body>
