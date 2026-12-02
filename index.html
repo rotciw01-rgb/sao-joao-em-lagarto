@@ -150,7 +150,6 @@
                 <h1 class="font-display font-bold tracking-tight leading-[1.02]"><span class="block text-6xl sm:text-8xl lg:text-9xl">Lagarto:</span><span class="block text-4xl sm:text-5xl lg:text-6xl mt-2">tradição que <span class="text-amarelo-dourado">se vive.</span></span></h1>
                 <p class="mt-6 font-display italic text-2xl sm:text-4xl text-amarelo-dourado">“Cultura que atravessa gerações.”</p>
                 <p class="mt-8 text-lg sm:text-xl leading-relaxed max-w-2xl">Acompanhe o que acontece em Lagarto e descubra suas tradições, manifestações e expressões culturais, que fazem da nossa cidade um lugar único.</p>
-                <div class="flex items-center gap-3 text-amarelo-dourado mt-8 w-64" aria-hidden="true"><span class="h-px bg-amarelo-dourado/60 flex-1"></span>✦<span class="h-px bg-amarelo-dourado/60 flex-1"></span></div>
                 <div class="mt-7 flex flex-wrap gap-4">
                     <a href="#programacao" class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-terracota hover:bg-[#91382B] border border-amarelo-dourado/60 font-bold"><i class="ph-fill ph-sparkle text-2xl"></i>Conhecer Tradições</a>
                     <a href="#tradicoes" class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl border border-bege-claro hover:bg-white/10 font-bold"><i class="ph-fill ph-bank text-2xl text-amarelo-dourado"></i>Patrimônio Imaterial</a>
@@ -178,21 +177,6 @@
                 </div>
             </div>
 
-            <!-- Filtro Interativo por Mês -->
-            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar eventos por mês">
-                <button onclick="filterEvents('todos')" data-filter="todos" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-verde-escuro text-bege-claro shadow-sm transition-all cursor-pointer">
-                    Todos (8)
-                </button>
-                <button onclick="filterEvents('maio')" data-filter="maio" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-bege-suave text-verde-escuro border border-verde-escuro/15 hover:bg-amarelo-dourado/30 transition-all cursor-pointer">
-                    Maio
-                </button>
-                <button onclick="filterEvents('junho')" data-filter="junho" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-bege-suave text-verde-escuro border border-verde-escuro/15 hover:bg-amarelo-dourado/30 transition-all cursor-pointer">
-                    Junho
-                </button>
-                <button onclick="filterEvents('julho')" data-filter="julho" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-bege-suave text-verde-escuro border border-verde-escuro/15 hover:bg-amarelo-dourado/30 transition-all cursor-pointer">
-                    Julho
-                </button>
-            </div>
         </div>
 
         <!-- Grade de Cartões de Eventos (Exatamente os 8 eventos informados, sem invenções) -->
@@ -342,7 +326,7 @@
             <article data-month="junho" role="button" tabindex="0" aria-label="Ver detalhes do evento" onclick="openEventDetail('quadrilhas-escolares')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openEventDetail('quadrilhas-escolares')}" class="event-card cursor-pointer group bg-bege-suave rounded-3xl overflow-hidden border border-verde-escuro/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                 <div class="relative h-48 overflow-hidden bg-verde-escuro">
                     <img 
-                        src="https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-21%20at%2015.04.30%20%281%29.jpeg" 
+                        src="https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-22%20at%2013.37.00.jpeg" 
                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/A84435/F6EBD5?text=Quadrilhas+Escolares';"
                         alt="Dança folclórica e apresentações em grupo" 
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -404,12 +388,12 @@
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     >
                     <div class="absolute top-3 left-3 right-auto max-w-[calc(100%-1.5rem)] px-3.5 py-1.5 rounded-xl bg-terracota text-bege-claro font-bold text-xs tracking-wide shadow-md">
-                        Julho
+                        Encerramento
                     </div>
                 </div>
                 <div class="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-verde-escuro/60">Julho</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-verde-escuro/60">Encerramento</span>
                         <h3 class="font-display text-xl font-bold text-verde-escuro mt-1 group-hover:text-terracota transition-colors">
                             Casamento do Matuto da Colônia Treze
                         </h3>
@@ -460,10 +444,11 @@
                         <div class="w-10 h-10 rounded-xl bg-terracota/30 text-amarelo-dourado flex items-center justify-center mb-4">
                             <i class="ph-fill ph-sun text-xl"></i>
                         </div>
-                        <h3 class="font-display text-2xl font-bold text-amarelo-dourado">Silibrina</h3><p class="text-xs text-bege-claro/80 mt-2">Fotografias: <a href="https://www.instagram.com/silibrina_/" target="_blank" rel="noopener noreferrer">@silibrina_</a></p>
+                        <h3 class="font-display text-2xl font-bold text-amarelo-dourado">Silibrina</h3>
                         <p class="mt-3 text-sm sm:text-base text-bege-claro/85 leading-relaxed">
                             Manifestação tradicional que marca o despertar do ciclo junino em Lagarto, reunindo moradores em cortejo festivo ao som de música nordestina e celebração comunitária.
                         </p>
+                        <p class="mt-3 text-xs text-bege-claro/80">Fonte das fotografias: <a href="https://www.instagram.com/silibrina_/" target="_blank" rel="noopener noreferrer" class="underline">Instagram da Silibrina – @silibrina_</a>.</p>
                     </div>
                 </div>
 
@@ -485,6 +470,8 @@
                         <p class="mt-3 text-sm sm:text-base text-bege-claro/85 leading-relaxed">
                             Um dos rituais mais simbólicos da abertura dos festejos juninos, onde a comunidade se reúne em cortejo coletivo para conduzir o mastro votivo em clima de confraternização.
                         </p>
+                        <p class="mt-3 text-xs text-bege-claro/80">Fonte das fotografias: <a href="https://lagarto.se.gov.br/" target="_blank" rel="noopener noreferrer" class="underline">Prefeitura de Lagarto</a>.</p>
+                        <p class="mt-1 text-xs text-bege-claro/80">Referência legal: Lei Municipal nº 1.091/2023.</p>
                     </div>
                 </div>
 
@@ -492,7 +479,7 @@
                 <div class="bg-white/5 border border-bege-claro/10 rounded-3xl overflow-hidden flex flex-col sm:flex-row hover:border-amarelo-dourado/40 transition-colors">
                     <div class="sm:w-2/5 h-56 sm:h-auto relative">
                         <img 
-                            src="https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-21%20at%2015.04.30%20%281%29.jpeg" 
+                            src="https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-22%20at%2013.37.00.jpeg" 
                             onerror="this.onerror=null;this.src='https://placehold.co/700x700/A84435/F6EBD5?text=Quadrilhas+Juninas';"
                             alt="Dança de quadrilhas juninas coloridas" 
                             class="w-full h-full object-cover"
@@ -506,6 +493,7 @@
                         <p class="mt-3 text-sm sm:text-base text-bege-claro/85 leading-relaxed">
                             Expressão coreográfica e teatral repleta de cores, figurinos típicos e passos marcados, envolvendo grupos culturais e estudantes das escolas lagartenses.
                         </p>
+                        <p class="mt-3 text-xs text-bege-claro/80">Fonte das fotografias: <a href="https://lagarto.se.gov.br/" target="_blank" rel="noopener noreferrer" class="underline">Prefeitura de Lagarto</a>.</p>
                     </div>
                 </div>
 
@@ -527,6 +515,8 @@
                         <p class="mt-3 text-sm sm:text-base text-bege-claro/85 leading-relaxed">
                             Encenações bem-humoradas acompanhadas por cavalgadas e cortejos populares nos povoados de Lagarto, como no Povoado Brejo e na Colônia Treze.
                         </p>
+                        <p class="mt-3 text-xs text-bege-claro/80">Fonte das fotografias: <a href="https://lagarto.se.gov.br/" target="_blank" rel="noopener noreferrer" class="underline">Prefeitura de Lagarto</a>.</p>
+                        <p class="mt-1 text-xs text-bege-claro/80">Referência legal: Colônia Treze: Lei Municipal nº 693/2016 e Lei Estadual nº 8.817/2021.</p>
                     </div>
                 </div>
 
@@ -667,15 +657,15 @@
             'quadrilhas-escolares': {
                 title: 'Concurso de Quadrilhas Escolares', date: 'Durante o ciclo junino', location: 'Programação escolar • Lagarto, Sergipe',
                 articleTitle: "Concurso de Quadrilhas Escolares: a força da juventude nos festejos juninos de Lagarto", description: "<p class=\"font-semibold\">Grupos estudantis de diferentes municípios sergipanos se encontram em Lagarto para celebrar o São João por meio da dança, da música e das tradicionais apresentações de quadrilhas.</p><p>O Concurso de Quadrilhas Escolares é um dos eventos que integram a programação dos festejos juninos de Lagarto, reunindo grupos estudantis de diferentes municípios de Sergipe. A competição abre espaço para que jovens apresentem ao público o resultado de ensaios e preparações que envolvem coreografias, figurinos, músicas e encenações inspiradas nas tradições juninas.</p><p>Durante as apresentações, cada grupo leva à arena sua própria interpretação das quadrilhas juninas, combinando passos tradicionais, criatividade e elementos que dão identidade a cada espetáculo. Além da disputa pelo título, o concurso proporciona um momento de encontro entre estudantes, professores e comunidades que acompanham e apoiam os participantes.</p><p>Mais do que uma competição, o evento representa uma oportunidade para os jovens vivenciarem as manifestações culturais que fazem parte dos festejos juninos. A participação dos grupos contribui para aproximar novas gerações dessas tradições e manter viva a prática das quadrilhas, que ocupam um lugar importante nas celebrações populares de Sergipe.</p><p>Na edição de 2026, o título ficou com a <strong>Romerão Encantado</strong>, do Centro de Excelência Sílvio Romero, vencedora da segunda edição do Concurso de Quadrilhas Juninas Estudantis Professor Hélio Nascimento.</p><p>A cada edição, o concurso reforça a presença da juventude na programação junina de Lagarto, transformando a dança e a competição em momentos de integração, expressão cultural e valorização das tradições que fazem parte da identidade sergipana.</p>",
-                images: ["https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-21%20at%2015.04.30%20%283%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-21%20at%2015.04.29%20%281%29.jpeg"]
+                images: ["https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-22%20at%2013.37.00.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-21%20at%2015.04.30%20%281%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-21%20at%2015.04.30%20%283%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-21%20at%2015.04.29%20%281%29.jpeg"]
             },
             'festival-mandioca': {
                 title: 'Festival da Mandioca', date: 'Final de junho', location: 'Festival • Lagarto, Sergipe',
  articleTitle: "Festival da Mandioca: cultura, gastronomia e identidade lagartense", description: "<p class=\"font-semibold\">Uma celebração que valoriza as raízes agrícolas de Lagarto e reúne música, gastronomia e manifestações da cultura popular nordestina.</p><p>O Festival da Mandioca é um dos principais eventos culturais e festivos do município de Lagarto, em Sergipe. Sua primeira edição aconteceu em junho de 2009, com o objetivo de valorizar a produção agrícola local, especialmente o cultivo da mandioca, que possui grande importância para a economia e para a tradição das comunidades rurais da região. A iniciativa também buscou divulgar os produtos derivados desse alimento, bastante presente na culinária nordestina.</p><p>Realizado durante o período dos festejos juninos, o festival reúne uma programação diversificada, com apresentações musicais, shows de forró, manifestações culturais, concursos de quadrilhas e outras atividades relacionadas às tradições populares. Um dos destaques do evento é a valorização da mandioca e de seus derivados, como farinha, tapioca, beiju, bolos, bolachas e diversas outras comidas típicas preparadas a partir desse ingrediente.</p><p>Durante a festa, são organizados espaços com barracas de comidas regionais, exposição de produtos agrícolas e atividades que destacam o trabalho dos produtores e comerciantes locais. A programação também conta com apresentações de artistas regionais e nacionais, atraindo moradores de Lagarto e visitantes de diferentes municípios.</p><p>O festival ocupa diferentes espaços da cidade e integra outras celebrações juninas, como a Vila do Forró, os concursos de quadrilhas e os casamentos caipiras. Além da programação cultural e musical, o evento movimenta o comércio, a rede de alimentação e outros setores da economia local. Em 2020, o Festival da Mandioca foi reconhecido como Patrimônio Cultural Imaterial do Estado de Sergipe e incluído no Calendário Oficial de Eventos estaduais.</p>",
- images: ["https://s2-g1.glbimg.com/VRLQfoNTpvpbejPWhHW-Msoddos=/0x0:1200x800/600x0/smart/filters:gifv():strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/S/K/uAYwUBQ762Bm7mfw4e8Q/lagarto.jpg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-28%20at%2009.51.54.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-28%20at%2009.51.54%20%284%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-28%20at%2009.51.54%20%281%29.jpeg"]
+ images: ["https://s2-g1.glbimg.com/VRLQfoNTpvpbejPWhHW-Msoddos=/0x0:1200x800/600x0/smart/filters:gifv():strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/S/K/uAYwUBQ762Bm7mfw4e8Q/lagarto.jpg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-28%20at%2009.51.54.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-28%20at%2009.51.54%20%284%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-28%20at%2009.51.54%20%281%29.jpeg", "https://lagartense.com.br/wp-content/uploads/2025/06/7064D3B6-842B-4119-B614-C37CACEA7598.jpg"]
  },
             'casamento-matuto-colonia-treze': {
-                title: 'Casamento do Matuto da Colônia Treze', date: 'Julho', location: 'Colônia Treze • Lagarto, Sergipe',
+                title: 'Casamento do Matuto da Colônia Treze', date: 'Encerramento', location: 'Colônia Treze • Lagarto, Sergipe',
  articleTitle: "Casamento do Matuto da Colônia Treze: tradição, humor e cultura popular", description: "<p class=\"font-semibold\">Uma manifestação cultural que reúne gerações, celebra os costumes nordestinos e mantém viva a identidade cultural da Colônia Treze.</p><p>O Casamento do Matuto da Colônia Treze é uma tradicional festa temática criada em 1995, realizada no povoado Colônia Treze, no município de Lagarto, em Sergipe. A manifestação reúne moradores e visitantes para celebrar as tradições nordestinas, especialmente aquelas relacionadas aos festejos de São João e São Pedro. Ao longo de sua história, a celebração também incorporou temáticas de interesse social.</p><p>Uma das principais características do evento é a encenação humorística de um casamento caipira, com personagens caracterizados como noivos, padre, familiares e convidados. A representação combina criatividade, humor e elementos tradicionais da cultura popular nordestina.</p><p>A festividade também reúne diversas atividades culturais, como desfiles de carroças, tratores e caminhonetes, cavalgadas, apresentações musicais e festejos populares. Essas atividades proporcionam momentos de convivência e integração entre a comunidade local e os visitantes.</p><p>Em 2016, o evento foi incluído no Calendário Cívico-Cultural de Lagarto, por meio da Lei Municipal nº 693/2016. Posteriormente, em 11 de janeiro de 2021, a Lei Estadual nº 8.817 reconheceu o Casamento do Matuto como Patrimônio Cultural Imaterial do Estado de Sergipe.</p><p>Mais do que uma celebração festiva, o Casamento do Matuto representa a continuidade das tradições populares da Colônia Treze, fortalecendo a identidade cultural da comunidade e prolongando as comemorações do ciclo junino de Lagarto.</p>",
  images: ["https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/casamento5.jpg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-07-12%20at%2020.23.05.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/casamento3.jpg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/casamento4.jpg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/casamento.jpg"]
  }
@@ -695,7 +685,7 @@
                 `<figure><img src="${src}" alt="${item.labels?.[index+1] || item.title}" class="w-full aspect-[4/3] object-cover rounded-2xl shadow-md" loading="lazy">${item.labels ? `<figcaption class="text-sm mt-2">${item.labels[index+1]}</figcaption>` : ""}</figure>`
             ).join('');
             const photoCredit = document.getElementById('detail-credit');
-            if (photoCredit) { photoCredit.classList.remove('hidden'); photoCredit.innerHTML = eventId === 'alvorada-silibrina' ? '<p>Fotografias: Silibrina.</p><p>Fonte: <a href="https://www.instagram.com/silibrina_/" target="_blank" rel="noopener noreferrer">Instagram da Silibrina – @silibrina_</a>.</p>' : '<p>Fontes das imagens: Prefeitura de Lagarto' + (eventId === 'festival-mandioca' ? ' e G1' : '') + '.</p><p><a href="https://lagarto.se.gov.br/">Site oficial da Prefeitura de Lagarto</a>.</p>'; }
+            if (photoCredit) { photoCredit.classList.remove('hidden'); photoCredit.innerHTML = eventId === 'alvorada-silibrina' ? '<p>Fotografias: Silibrina.</p><p>Fonte: <a href="https://www.instagram.com/silibrina_/" target="_blank" rel="noopener noreferrer">Instagram da Silibrina – @silibrina_</a>.</p>' : '<p>Fontes das imagens: Prefeitura de Lagarto' + (eventId === 'festival-mandioca' ? ', G1 e Portal Lagartense' : '') + '.</p><p><a href="https://lagarto.se.gov.br/">Site oficial da Prefeitura de Lagarto</a>.</p>' + (eventId === 'festival-mandioca' ? '<p>Rainha da Mandioca: <a href="https://lagartense.com.br/" target="_blank" rel="noopener noreferrer">Portal Lagartense</a>.</p>' : ''); }
             ['inicio','programacao','tradicoes','sobre','privacidade'].forEach(id => {
                 const section = document.getElementById(id);
                 if (section) section.classList.add('hidden');
@@ -752,31 +742,6 @@
             });
         });
 
-        // Filtro Interativo dos Eventos da Conhecer Tradições
-        function filterEvents(month) {
-            const cards = document.querySelectorAll('.event-card');
-            const buttons = document.querySelectorAll('.filter-btn');
-
-            // Atualiza estilo ativo dos botões
-            buttons.forEach(btn => {
-                if (btn.dataset.filter === month) {
-                    btn.classList.remove('bg-bege-suave', 'text-verde-escuro', 'border', 'border-verde-escuro/15');
-                    btn.classList.add('bg-verde-escuro', 'text-bege-claro', 'shadow-sm');
-                } else {
-                    btn.classList.remove('bg-verde-escuro', 'text-bege-claro', 'shadow-sm');
-                    btn.classList.add('bg-bege-suave', 'text-verde-escuro', 'border', 'border-verde-escuro/15');
-                }
-            });
-
-            // Filtra os cartões suavemente
-            cards.forEach(card => {
-                if (month === 'todos' || card.dataset.month === month) {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-        }
 
     </script>
 </body>
