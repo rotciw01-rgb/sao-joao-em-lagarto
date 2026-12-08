@@ -53,7 +53,7 @@
     <!-- ===================================================================== -->
     <header class="sticky top-0 z-50 bg-verde-escuro/95 backdrop-blur-md text-bege-claro border-b border-amarelo-dourado/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
+            <div class="flex items-center justify-between min-h-[96px] py-2 gap-3">
                 
                 <!-- Logotipo / Marca Oficial -->
                 <a href="#inicio" class="flex items-center gap-3 group">
@@ -68,11 +68,13 @@
                         <span class="block text-xs uppercase tracking-widest text-amarelo-dourado font-semibold mt-1">
                             Sergipe • Brasil
                         </span>
+                        <span class="block text-[10px] sm:text-xs text-bege-claro/90 mt-1 leading-tight">Projeto acadêmico da disciplina de</span>
+                        <span class="block text-[10px] sm:text-xs font-bold tracking-wide text-amarelo-dourado leading-tight">GERÊNCIA DE PROJETOS</span>
                     </div>
                 </a>
 
                 <!-- Menu Desktop -->
-                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                <nav class="hidden lg:flex items-center gap-1 lg:gap-2">
                     <a href="#inicio" class="px-3 py-2 rounded-lg text-sm font-medium text-bege-claro/90 hover:text-amarelo-dourado hover:bg-white/5 transition-colors">Início</a>
                     <a href="#programacao" class="px-3 py-2 rounded-lg text-sm font-medium text-bege-claro/90 hover:text-amarelo-dourado hover:bg-white/5 transition-colors">Conhecer Tradições</a>
                     <a href="#tradicoes" class="px-3 py-2 rounded-lg text-sm font-medium text-bege-claro/90 hover:text-amarelo-dourado hover:bg-white/5 transition-colors">Patrimônio Imaterial</a>
@@ -84,7 +86,7 @@
                 <div class="flex items-center gap-2">
 
                     <!-- Botão Menu Hambúrguer Mobile -->
-                    <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl text-bege-claro hover:bg-white/10 transition-colors">
+                    <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-xl text-bege-claro hover:bg-white/10 transition-colors">
                         <i class="ph ph-list text-2xl"></i>
                     </button>
                 </div>
@@ -92,7 +94,7 @@
         </div>
 
         <!-- Menu Dropdown Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-verde-escuro border-t border-amarelo-dourado/20 px-4 pt-3 pb-5 space-y-2">
+        <div id="mobile-menu" class="hidden lg:hidden bg-verde-escuro border-t border-amarelo-dourado/20 px-4 pt-3 pb-5 space-y-2">
             <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Início</a>
             <a href="#programacao" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Conhecer Tradições</a>
             <a href="#tradicoes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium hover:bg-white/10 text-bege-claro">Patrimônio Imaterial</a>
@@ -537,16 +539,19 @@
                     Sobre o Projeto
                 </h2>
                 <p class="mt-4 text-verde-escuro/80 text-base sm:text-lg leading-relaxed">
-                    O portal <strong>São João em Lagarto</strong> foi idealizado com o propósito de valorizar, organizar e divulgar a riqueza cultural e as tradições das festas juninas do município de Lagarto, Sergipe, promovendo o turismo regional e o acesso claro às informações culturais.
+                    O portal <strong>São João em Lagarto</strong> é um projeto acadêmico da disciplina de <strong>Gerência de Projetos</strong>, do curso de Bacharelado em Sistemas de Informação do Instituto Federal de Sergipe (IFS) – Campus Lagarto.
+                </p>
+                <p class="mt-4 text-verde-escuro/80 text-base sm:text-lg leading-relaxed">
+                    O portal foi idealizado com o propósito de valorizar, organizar e divulgar a riqueza cultural e as tradições das festas juninas do município de Lagarto, Sergipe, promovendo o turismo regional e o acesso claro às informações culturais.
                 </p>
             </div>
 
             <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-verde-escuro text-amarelo-dourado font-display font-bold text-2xl flex items-center justify-center">A</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Allan Oliveira de Santana</h3><p class="mt-1 text-xs font-semibold uppercase tracking-wider text-terracota">Participante do Projeto</p></div>
-<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-terracota text-bege-claro font-display font-bold text-2xl flex items-center justify-center">J</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Juliana de Jesus Marques de Santana</h3><p class="mt-1 text-xs font-semibold uppercase tracking-wider text-terracota">Participante do Projeto</p></div>
-<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-amarelo-dourado text-verde-escuro font-display font-bold text-2xl flex items-center justify-center">L</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Larissa Borges Nascimento de Oliveira</h3><p class="mt-1 text-xs font-semibold uppercase tracking-wider text-terracota">Participante do Projeto</p></div>
-<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-verde-escuro text-amarelo-dourado font-display font-bold text-2xl flex items-center justify-center">M</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Mayara Chagas de Oliveira</h3><p class="mt-1 text-xs font-semibold uppercase tracking-wider text-terracota">Participante do Projeto</p></div>
-<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-terracota text-bege-claro font-display font-bold text-2xl flex items-center justify-center">W</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Wictor Emanuel Santana Cavalcante</h3><p class="mt-1 text-xs font-semibold uppercase tracking-wider text-terracota">Participante do Projeto</p></div>
+<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-verde-escuro text-amarelo-dourado font-display font-bold text-2xl flex items-center justify-center">A</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Allan Oliveira de Santana</h3><p class="mt-2 text-sm leading-relaxed text-verde-escuro/80">Pesquisa histórica e levantamento de informações sobre as manifestações culturais.</p></div>
+<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-terracota text-bege-claro font-display font-bold text-2xl flex items-center justify-center">J</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Juliana de Jesus Marques de Santana</h3><p class="mt-2 text-sm leading-relaxed text-verde-escuro/80">Produção e organização dos conteúdos informativos do portal.</p></div>
+<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-amarelo-dourado text-verde-escuro font-display font-bold text-2xl flex items-center justify-center">L</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Larissa Borges Nascimento de Oliveira</h3><p class="mt-2 text-sm leading-relaxed text-verde-escuro/80">Pesquisa e seleção de registros fotográficos e referências culturais.</p></div>
+<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-verde-escuro text-amarelo-dourado font-display font-bold text-2xl flex items-center justify-center">M</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Mayara Chagas de Oliveira</h3><p class="mt-2 text-sm leading-relaxed text-verde-escuro/80">Gerenciamento do projeto, planejamento das atividades e acompanhamento das entregas.</p></div>
+<div class="bg-bege-claro/70 rounded-2xl p-4 text-center border border-verde-escuro/10"><div class="w-16 h-16 mx-auto rounded-2xl bg-terracota text-bege-claro font-display font-bold text-2xl flex items-center justify-center">W</div><h3 class="mt-4 font-display text-lg font-bold text-verde-escuro">Wictor Emanuel Santana Cavalcante</h3><p class="mt-2 text-sm leading-relaxed text-verde-escuro/80">Desenvolvimento do site, identidade visual, implementação das funcionalidades e publicação do portal.</p></div>
 </div>
         </div>
     </section>
@@ -661,7 +666,7 @@
             },
             'festival-mandioca': {
                 title: 'Festival da Mandioca', date: 'Final de junho', location: 'Festival • Lagarto, Sergipe',
- articleTitle: "Festival da Mandioca: cultura, gastronomia e identidade lagartense", description: "<p class=\"font-semibold\">Uma celebração que valoriza as raízes agrícolas de Lagarto e reúne música, gastronomia e manifestações da cultura popular nordestina.</p><p>O Festival da Mandioca é um dos principais eventos culturais e festivos do município de Lagarto, em Sergipe. Sua primeira edição aconteceu em junho de 2009, com o objetivo de valorizar a produção agrícola local, especialmente o cultivo da mandioca, que possui grande importância para a economia e para a tradição das comunidades rurais da região. A iniciativa também buscou divulgar os produtos derivados desse alimento, bastante presente na culinária nordestina.</p><p>Realizado durante o período dos festejos juninos, o festival reúne uma programação diversificada, com apresentações musicais, shows de forró, manifestações culturais, concursos de quadrilhas e outras atividades relacionadas às tradições populares. Um dos destaques do evento é a valorização da mandioca e de seus derivados, como farinha, tapioca, beiju, bolos, bolachas e diversas outras comidas típicas preparadas a partir desse ingrediente.</p><p>Durante a festa, são organizados espaços com barracas de comidas regionais, exposição de produtos agrícolas e atividades que destacam o trabalho dos produtores e comerciantes locais. A programação também conta com apresentações de artistas regionais e nacionais, atraindo moradores de Lagarto e visitantes de diferentes municípios.</p><p>O festival ocupa diferentes espaços da cidade e integra outras celebrações juninas, como a Vila do Forró, os concursos de quadrilhas e os casamentos caipiras. Além da programação cultural e musical, o evento movimenta o comércio, a rede de alimentação e outros setores da economia local. Em 2020, o Festival da Mandioca foi reconhecido como Patrimônio Cultural Imaterial do Estado de Sergipe e incluído no Calendário Oficial de Eventos estaduais.</p>",
+ articleTitle: "Festival da Mandioca: cultura, gastronomia e identidade lagartense", description: "<p class=\"font-semibold\">Uma celebração que valoriza as raízes agrícolas de Lagarto e reúne música, gastronomia e manifestações da cultura popular nordestina.</p><p>O <strong>Festival da Mandioca</strong> é um dos principais eventos culturais e festivos do município de Lagarto, em Sergipe. Sua primeira edição aconteceu em junho de 2009, com o objetivo de valorizar a produção agrícola local, especialmente o cultivo da mandioca, alimento de grande importância para a economia e para a tradição das comunidades rurais da região. A iniciativa também surgiu como forma de divulgar os diversos produtos derivados desse ingrediente, tão presente na culinária nordestina.</p><p>Realizado tradicionalmente durante o período dos festejos juninos, o festival reúne uma programação diversificada, com apresentações musicais, shows de forró, manifestações culturais, concursos de quadrilhas e outras atividades relacionadas às tradições populares. Um dos grandes destaques é a valorização da mandioca e de seus derivados, como farinha, tapioca, beiju, bolos, bolachas e diversas outras iguarias típicas.</p><p>Durante a celebração, são organizados espaços com barracas de comidas regionais, exposição de produtos agrícolas e atividades que destacam o trabalho dos produtores e comerciantes locais. A programação também conta com apresentações de artistas regionais e nacionais, atraindo moradores de Lagarto e visitantes de diferentes municípios.</p><p>Ao longo de sua história, o festival passou a integrar o calendário das grandes celebrações juninas do município, ocupando diferentes espaços da cidade e se relacionando com outras manifestações, como a Vila do Forró, os concursos de quadrilhas e os casamentos caipiras. Além de promover a cultura e a identidade local, o evento contribui para movimentar o comércio, a gastronomia e diversos setores da economia lagartense.</p><p>Em 2020, o Festival da Mandioca foi reconhecido como <strong>Patrimônio Cultural Imaterial do Estado de Sergipe</strong> e incluído no Calendário Oficial de Eventos estaduais, reafirmando sua importância para a preservação das tradições e da memória cultural do município.</p><p>Em 2026, o festival não teve uma nova edição, mas sua ausência na programação não representa o desaparecimento dessa tradição. A história, os saberes, os sabores e as manifestações culturais que deram origem à celebração continuam presentes na identidade lagartense, preservados pelas comunidades, produtores, artistas e pela população que mantém vivas as raízes agrícolas e culturais de Lagarto. Afinal, uma tradição não se limita à realização de uma festa: ela permanece viva na memória e nas práticas de um povo.</p>",
  images: ["https://s2-g1.glbimg.com/VRLQfoNTpvpbejPWhHW-Msoddos=/0x0:1200x800/600x0/smart/filters:gifv():strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/S/K/uAYwUBQ762Bm7mfw4e8Q/lagarto.jpg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-28%20at%2009.51.54.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-28%20at%2009.51.54%20%284%29.jpeg", "https://lagarto.se.gov.br/sites/lagarto.se.gov.br/files/WhatsApp%20Image%202026-06-28%20at%2009.51.54%20%281%29.jpeg", "https://lagartense.com.br/wp-content/uploads/2025/06/7064D3B6-842B-4119-B614-C37CACEA7598.jpg"]
  },
             'casamento-matuto-colonia-treze': {
